@@ -13,7 +13,7 @@ from urllib.parse import urlparse
 from .agent import Agent
 from .questions import MAX_STEPS
 from .test_suite import TestSuite
-from .utils.config import PROJECT_ROOT, load_environment
+from .utils.config import load_environment
 
 ROOT = Path(__file__).parent
 PORT = int(os.environ.get("TYPESAFE_DEMO_PORT", "8766"))
@@ -69,7 +69,7 @@ def command(name, body, *, decision_log=None, append_decision_log=False):
             raise ValueError("Enter 1–2,000 characters")
         close_browser()
         run_id = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
-        logs = PROJECT_ROOT / "logs"
+        logs = ROOT / "logs"
         save_screenshots = body.get("save_screenshots") is True
         decision_log = decision_log or logs / f"jev-decisions-{run_id}.log"
         AGENT = Agent(
@@ -105,7 +105,7 @@ def suite_command(name, body):
             "save_screenshots": False,
         }
         run_id = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
-        log_path = PROJECT_ROOT / "logs" / f"jev-suite-{run_id}.log"
+        log_path = ROOT / "logs" / f"jev-suite-{run_id}.log"
         state = SUITE.load(url, body.get("suite"), options, log_path)
         log_path.parent.mkdir(parents=True, exist_ok=True)
         log_path.write_text(f"End-to-End Test Suite\nURL: {url}\n\n", encoding="utf-8")

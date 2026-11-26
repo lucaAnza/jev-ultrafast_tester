@@ -24,4 +24,4 @@ line-length = 120
 select = ["E", "F", "I"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["jev_ultrafast/tests"]

@@ -57,13 +57,13 @@ cp .env.example .env
 uv run jev
 ```
 
-Open **http://127.0.0.1:8766** and choose a testing mode. **Classic Jev Ultrafast** accepts one website URL and one goal, then exposes **Start test → Run automatically** along with the full inspector. **End-to-End Tester** accepts a website URL and a JSON file containing `tests`, where every test has a unique `id` and a natural-language `description`. It can run one test or the complete suite, shows each choice while it runs, and keeps every result and Browser Harness action list in server memory. One `logs/jev-suite-<timestamp>.log` file contains all suite decisions under `TEST_0`, `TEST_1`, and subsequent headings.
+Open **http://127.0.0.1:8766** and choose a testing mode. **Classic Jev Ultrafast** accepts one website URL and one goal, then exposes **Start test → Run automatically** along with the full inspector. **End-to-End Tester** accepts a website URL and a JSON file containing `tests`, where every test has a unique `id` and a natural-language `description`. It can run one test or the complete suite, shows each choice while it runs, and keeps every result and Browser Harness action list in server memory. One `jev_ultrafast/logs/jev-suite-<timestamp>.log` file contains all suite decisions under `TEST_0`, `TEST_1`, and subsequent headings.
 
 The classic inspector shows numbered elements, operation probabilities, target probabilities, executed actions, and a Browser Harness command trail. **Choose next** pauses before execution; **Execute choice** previews the command while it is in flight.
 
-Both screenshot options are off by default. **Send current view to Jev** adds the current JPEG once to the shared TypeSafe state for every decision request, alongside the structured page and indexed elements. The setting is applied again before every prediction, so it can be changed during a run; the label confirms whether it is active. It uses TypeSafe's experimental [image request format](https://docs.typesafe.ai/images) and is available only with **Jev AI · TypeSafe**. **Save each step screenshot** stores the initial view and every observed action result in a separate `logs/jev-screenshots-<timestamp>/` directory; it can be enabled independently.
+Both screenshot options are off by default. **Send current view to Jev** adds the current JPEG once to the shared TypeSafe state for every decision request, alongside the structured page and indexed elements. The setting is applied again before every prediction, so it can be changed during a run; the label confirms whether it is active. It uses TypeSafe's experimental [image request format](https://docs.typesafe.ai/images) and is available only with **Jev AI · TypeSafe**. **Save each step screenshot** stores the initial view and every observed action result in a separate `jev_ultrafast/logs/jev-screenshots-<timestamp>/` directory; it can be enabled independently.
 
-Every **Start test** creates a separate `logs/jev-decisions-<timestamp>.log` file. The exact request is written immediately before it is sent, including image asset data when enabled, the provider URL, and non-secret feature headers. Authorization tokens are never logged. Each decision response follows as `Decision N - <selected element>`, with its input/output token counts, cumulative counts, and structured JSON output. The same per-request token counts are printed in the server terminal.
+Every **Start test** creates a separate `jev_ultrafast/logs/jev-decisions-<timestamp>.log` file. The exact request is written immediately before it is sent, including image asset data when enabled, the provider URL, and non-secret feature headers. Authorization tokens are never logged. Each decision response follows as `Decision N - <selected element>`, with its input/output token counts, cumulative counts, and structured JSON output. The same per-request token counts are printed in the server terminal.
 
 Chrome connects through [Browser Harness](https://github.com/browser-use/browser-harness), installed by `uv sync`. Run `uv run browser-harness --doctor` if it needs connecting. Allow remote debugging in Chrome when prompted.
 
@@ -148,7 +148,7 @@ node --check jev_ultrafast/snapshot.js
 uv build
 ```
 
-Tests are offline. `uv run python scripts/check_guards.py` checks real controls in a local browser without model calls. Live examples and recording scripts make paid API calls. `scripts/record_flights.py <new-folder>` captures original browser timestamps; `scripts/render_demo.py <recording-folder>` renders that verified run at 1× and crops out the Google account strip. Credentials and raw traces stay ignored.
+Tests under `jev_ultrafast/tests/` are offline. Recording helpers can make paid API calls. `uv run python jev_ultrafast/scripts/render_demo.py <recording-folder>` renders a verified Flights run at 1× and crops out the Google account strip. Credentials and raw traces stay ignored.
 
 ---
 

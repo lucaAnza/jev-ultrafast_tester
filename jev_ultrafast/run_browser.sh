@@ -1,0 +1,1 @@
+microsoft-edge   --user-data-dir="$HOME/.config/browser-use-edge"   --profile-directory="Default"   --remote-debugging-address="127.0.0.1"   --remote-debugging-port=9222   --no-first-run   >"$HOME/.config/browser-use-edge/edge.log" 2>&1 &"

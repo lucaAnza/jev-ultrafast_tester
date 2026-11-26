@@ -12,8 +12,8 @@ import pytest
 from jev_ultrafast import agent as loop
 from jev_ultrafast import model
 from jev_ultrafast.browser import StalePage, browser_operation, fingerprint
-from jev_ultrafast.utils.config import load_environment
 from jev_ultrafast.demo import start_url
+from jev_ultrafast.utils.config import load_environment
 
 
 def page():
@@ -92,8 +92,9 @@ def test_decision_provider_loads_its_key_without_demo_startup(monkeypatch, tmp_p
 
 def test_decision_provider_finds_project_env_from_logs(monkeypatch, tmp_path):
     monkeypatch.setattr("jev_ultrafast.utils.config.PROJECT_ROOT", tmp_path)
-    (tmp_path / "logs").mkdir()
-    monkeypatch.chdir(tmp_path / "logs")
+    logs = tmp_path / "jev_ultrafast" / "logs"
+    logs.mkdir(parents=True)
+    monkeypatch.chdir(logs)
     monkeypatch.delenv("TYPESAFE_API_KEY", raising=False)
     (tmp_path / ".env").write_text("TYPESAFE_API_KEY=project-key\n")
 

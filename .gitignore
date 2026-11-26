@@ -4,7 +4,7 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .DS_Store
-logs/
+/jev_ultrafast/logs/
 *.egg-info/
 
 dist/
