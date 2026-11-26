@@ -1,0 +1,18 @@
+{% extends "shop/base.html" %}
+{% block content %}
+<div class="catalog-heading">
+  <h1>Shop everyday goods</h1>
+</div>
+<ul class="products">
+  {% for product in products %}
+  <li class="panel product-card">
+    <p class="category">{{ product.category }}</p>
+    <h2><a href="{% url 'product' product.slug %}">{{ product.name }}</a></h2>
+    <p class="muted">{{ product.description }}</p>
+    <p class="price">${{ product.price }}</p>
+  </li>
+  {% empty %}
+  <li>The catalog is empty.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

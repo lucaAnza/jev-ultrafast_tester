@@ -1,0 +1,38 @@
+{% extends "shop/base.html" %}
+{% block title %}Cart{% endblock %}
+{% block content %}
+<h1>Your cart</h1>
+{% if items %}
+<div class="cart-layout">
+  <div class="cart-items">
+  {% for item in items %}
+  <article class="panel cart-item">
+    <div>
+      <h2><a href="{% url 'product' item.product.slug %}">{{ item.product.name }}</a></h2>
+      <p class="muted">${{ item.product.price }} each</p>
+      <p class="price">${{ item.subtotal }}</p>
+    </div>
+    <form class="cart-controls" method="post" action="{% url 'update_quantity' item.product.slug %}">
+      {% csrf_token %}
+      <label for="quantity-{{ item.product.slug }}">Quantity <span class="sr-only">for {{ item.product.name }}</span></label>
+      <input id="quantity-{{ item.product.slug }}" name="quantity" type="number" min="1" max="99" value="{{ item.quantity }}" required>
+      <button class="secondary" type="submit">Update quantity</button>
+      <button class="text-button" type="submit" formaction="{% url 'remove' item.product.slug %}" formnovalidate>Remove <span class="sr-only">{{ item.product.name }}</span></button>
+    </form>
+  </article>
+  {% endfor %}
+  </div>
+  <aside class="panel summary" aria-label="Order summary">
+    <h2>Order summary</h2>
+    <p class="price">Total ${{ total }}</p>
+    <a class="button full-width" href="{% url 'checkout' %}">Checkout</a>
+  </aside>
+</div>
+<a class="back-link" href="{% url 'catalog' %}">Continue shopping</a>
+{% else %}
+  <div class="panel narrow">
+    <p>Your cart is empty.</p>
+    <a class="button" href="{% url 'catalog' %}">Continue shopping</a>
+  </div>
+{% endif %}
+{% endblock %}

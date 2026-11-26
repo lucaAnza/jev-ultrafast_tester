@@ -1,0 +1,15 @@
+{% extends "shop/base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'catalog' %}">Back to shop</a>
+<article class="panel narrow">
+  <p class="category">{{ product.category }}</p>
+  <h1>{{ product.name }}</h1>
+  <p>{{ product.description }}</p>
+  <p class="price product-price">${{ product.price }}</p>
+  <form method="post" action="{% url 'add' product.slug %}">
+    {% csrf_token %}
+    <button>Add to cart</button>
+  </form>
+</article>
+{% endblock %}

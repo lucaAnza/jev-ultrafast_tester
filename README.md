@@ -140,6 +140,8 @@ A `DONE` choice still requires independent outcome verification. The DOM reader 
 
 ## Development
 
+Use the [Django playground](django_playground/README.md) for a local shop with deliberate navigation, cart, and checkout bugs and a ready-to-upload Jev suite.
+
 ```bash
 uv run ruff check .
 uv run pytest

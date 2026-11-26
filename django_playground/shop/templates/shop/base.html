@@ -1,0 +1,25 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Catalog{% endblock %} | Corner Goods</title>
+  <link rel="stylesheet" href="{% static 'shop/store.css' %}">
+</head>
+<body>
+  <header>
+    <div class="shell header">
+      <a class="brand" href="{% url 'catalog' %}">Corner Goods</a>
+      <nav aria-label="Main navigation">
+        <a href="{% url 'catalog' %}">Shop</a>
+        {# Deliberate playground defect: Shipping points to the Returns page. #}
+        <a href="{% url 'returns' %}">Shipping</a>
+        <a href="{% url 'returns' %}">Returns</a>
+        <a class="cart-link" href="{% url 'cart' %}">Cart ({{ cart_count }})</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">{% block content %}{% endblock %}</main>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{% extends "shop/base.html" %}
+{% block title %}Order confirmed{% endblock %}
+{% block content %}
+<div class="panel narrow">
+  <h1>Order confirmed</h1>
+  <p>Your demo order was placed.</p>
+  <a class="button" href="{% url 'catalog' %}">Continue shopping</a>
+</div>
+{% endblock %}

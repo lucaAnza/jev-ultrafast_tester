@@ -1,0 +1,15 @@
+{% extends "shop/base.html" %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'cart' %}">Back to cart</a>
+<h1>Checkout</h1>
+<p class="muted">Use sample details for this demo order. No payment is collected.</p>
+<form class="panel narrow checkout" method="post">
+  {% csrf_token %}
+  {{ form.as_div }}
+  <div class="checkout-total">
+    <p class="price">Total ${{ total }}</p>
+    <button class="full-width">Place order</button>
+  </div>
+</form>
+{% endblock %}
